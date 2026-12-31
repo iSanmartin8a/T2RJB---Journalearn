@@ -50,3 +50,45 @@ export function diff(before: string, after: string): Part[] {
   flush();
   return parts;
 }
+
+export type Chunk = { text: string } | { del: string; ins: string; why: string };
+
+/** Agrupa lo tachado con su corrección y le asigna la explicación que cae en el mismo sitio del texto. */
+export function explain(before: string, after: string, changes: { before: string; after: string; why: string }[] = []): Chunk[] {
+  let a = 0;
+  let b = 0;
+  const places = changes.map((change) => {
+    const find = (text: string, part: string, from: number) => {
+      if (!part) return [-1, -1];
+      const start = text.indexOf(part, from) >= 0 ? text.indexOf(part, from) : text.indexOf(part);
+      return [start, start < 0 ? -1 : start + part.length];
+    };
+    const old = find(before, change.before, a);
+    const now = find(after, change.after, b);
+    if (old[1] > a) a = old[1];
+    if (now[1] > b) b = now[1];
+    return { why: change.why, old, now };
+  });
+  const touches = ([start, end]: number[], from: number, text: string) => text.trim() !== "" && start < from + text.length && end > from;
+
+  const chunks: Chunk[] = [];
+  const parts = diff(before, after);
+  let old = 0;
+  let now = 0;
+  for (let i = 0; i < parts.length; i++) {
+    const { kind, text } = parts[i];
+    if (kind === "same") {
+      chunks.push({ text });
+      old += text.length;
+      now += text.length;
+      continue;
+    }
+    const del = kind === "del" ? text : "";
+    const ins = kind === "ins" ? text : parts[i + 1]?.kind === "ins" ? parts[++i].text : "";
+    const reasons = places.filter((p) => touches(p.old, old, del) || touches(p.now, now, ins)).map((p) => p.why);
+    chunks.push({ del, ins, why: [...new Set(reasons)].join(" ") });
+    old += del.length;
+    now += ins.length;
+  }
+  return chunks;
+}

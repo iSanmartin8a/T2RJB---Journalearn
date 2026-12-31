@@ -38,7 +38,7 @@ export default function Journal() {
       if (!messages) {
         const res = await fetch(`${BASE}/api/ui/${next}`);
         if (!res.ok) throw new Error(String(res.status));
-        messages = (await res.json()) as Messages;
+        messages = { ...MESSAGES.en!, ...((await res.json()) as Messages) };
       }
       if (wanted.current !== next) return;
       setUi({ lang: next, t: messages });

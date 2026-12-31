@@ -1,9 +1,11 @@
 import { paragraphsOf } from "./text";
 
+export type Change = { before: string; after: string; why: string };
+
 export type Correction = {
   language: string;
   score: number;
-  paragraphs: { corrected: string; tip: string }[];
+  paragraphs: { corrected: string; tip: string; changes?: Change[] }[];
   feedback: string;
 };
 

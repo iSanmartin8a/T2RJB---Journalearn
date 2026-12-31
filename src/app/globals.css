@@ -92,8 +92,13 @@ progress::-moz-progress-bar { background: var(--ink); }
 .views input:checked + span { color: var(--ink); border-color: var(--ink); }
 .views input:focus-visible + span { outline: 3px solid currentColor; outline-offset: 2px; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 8px 36px; margin-top: 22px; }
-.row > p { font-size: 1.1875rem; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+.row > p, .marked > p { font-size: 1.1875rem; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
 .row > aside { font-size: .9375rem; line-height: 1.5; color: var(--soft); padding-top: 5px; white-space: pre-line; }
+.hint { color: var(--soft); margin-top: -4px; }
+.marked { position: relative; min-width: 0; }
+.change { border-radius: 3px; cursor: pointer; }
+.change:hover :is(del, ins), .change[aria-expanded="true"] :is(del, ins) { background: var(--ink); color: var(--paper); }
+.why { position: absolute; z-index: 2; width: max-content; max-width: min(20rem, 100%); padding: 10px 14px; border-radius: 6px; background: var(--ink); color: var(--paper); font-size: 1rem; line-height: 1.45; }
 del { color: var(--bad); text-decoration-thickness: 2px; }
 ins { color: var(--good); background: var(--good-bg); text-decoration: none; font-weight: 600; border-radius: 3px; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 del + ins { margin-left: .25em; }
