@@ -53,6 +53,7 @@ export default function Marked({ parts }: { parts: Chunk[] }) {
           if (!del.trim() && !ins.trim()) return ins;
           const marks = (
             <>
+              {!ins && /^\s/.test(del) && " "}
               {del.trim() && <del>{del.trim()}</del>}
               {ins && around(ins, (word) => <ins key="ins">{word}</ins>)}
               {!ins && /\s$/.test(del) && " "}
