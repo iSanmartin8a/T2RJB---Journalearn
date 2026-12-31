@@ -1,6 +1,7 @@
 import type { Lang } from "./language";
 
 const en = {
+  tab: "Journalearn: write and learn languages",
   about: "Write a little every day in the language you are learning, and see how to say it better.",
   greeting: "How was your day?",
   placeholder: "Write about today, something you like or whatever is on your mind, in any language.",
@@ -36,6 +37,7 @@ const en = {
 export type Messages = typeof en;
 
 const es: Messages = {
+  tab: "Journalearn: escribe y aprende idiomas",
   about: "Escribe un poco cada día en el idioma que estás aprendiendo y descubre cómo decirlo mejor.",
   greeting: "¿Qué tal el día?",
   placeholder: "Escribe sobre tu día, algo que te guste o lo que tengas en la cabeza, en cualquier idioma.",
@@ -69,6 +71,7 @@ const es: Messages = {
 };
 
 const fr: Messages = {
+  tab: "Journalearn: écris et apprends des langues",
   about: "Écris un peu chaque jour dans la langue que tu apprends et découvre comment mieux le dire.",
   greeting: "Comment s'est passée ta journée ?",
   placeholder: "Raconte ta journée, quelque chose que tu aimes ou ce qui te passe par la tête, dans n'importe quelle langue.",
@@ -102,6 +105,7 @@ const fr: Messages = {
 };
 
 const de: Messages = {
+  tab: "Journalearn: schreib und lern Sprachen",
   about: "Schreib jeden Tag ein wenig in der Sprache, die du lernst, und sieh, wie es besser klingt.",
   greeting: "Wie war dein Tag?",
   placeholder: "Schreib über deinen Tag, etwas, das du magst, oder was dir durch den Kopf geht, in jeder Sprache.",
@@ -135,6 +139,7 @@ const de: Messages = {
 };
 
 const it: Messages = {
+  tab: "Journalearn: scrivi e impara le lingue",
   about: "Scrivi un po' ogni giorno nella lingua che stai imparando e scopri come dirlo meglio.",
   greeting: "Com'è andata oggi?",
   placeholder: "Scrivi della tua giornata, di qualcosa che ti piace o di quello che hai in mente, in qualsiasi lingua.",
@@ -168,6 +173,7 @@ const it: Messages = {
 };
 
 const pt: Messages = {
+  tab: "Journalearn: escreve e aprende línguas",
   about: "Escreve um pouco todos os dias na língua que estás a aprender e descobre como dizê-lo melhor.",
   greeting: "Como foi o teu dia?",
   placeholder: "Escreve sobre o teu dia, algo de que gostas ou o que tens na cabeça, em qualquer língua.",

@@ -50,7 +50,8 @@ export default function Journal() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-  }, [lang]);
+    document.title = t.tab;
+  }, [lang, t]);
 
   /* Recuperar lo guardado */
   useEffect(() => {
