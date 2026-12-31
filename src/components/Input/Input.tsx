@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { BASE } from "@/utils/base";
 import React, { useState, useEffect, useRef } from "react";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -102,7 +103,7 @@ export default function Input({
     setLoading(true);
 
     try {
-      const res = await fetch("/api/check_journal", {
+      const res = await fetch(`${BASE}/api/check_journal`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: value }),

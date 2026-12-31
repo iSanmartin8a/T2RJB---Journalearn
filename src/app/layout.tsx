@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { BASE } from "@/utils/base";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: "@journalearn",
   description: "Improve your new language skills by journaling daily.",
   icons: {
-    icon: "/favicon.ico",
+    icon: `${BASE}/favicon.ico`,
   },
 };
 

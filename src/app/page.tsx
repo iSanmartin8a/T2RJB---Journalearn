@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { BASE } from "@/utils/base";
 import { useState, useEffect, useRef, useCallback } from "react";
 import Input from "@/components/Input/Input";
 import Title from "@/components/Title/Title";
@@ -212,7 +213,7 @@ export default function Home() {
   /* 🌍 translate_web */
   const doTranslateFetch = useCallback(async (currentText: string) => {
     try {
-      const res = await fetch("/api/translate_web", {
+      const res = await fetch(`${BASE}/api/translate_web`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: currentText }),
